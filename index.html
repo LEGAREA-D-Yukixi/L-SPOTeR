@@ -419,7 +419,7 @@ function togglePw(btn){ const inp=btn.parentNode.querySelector("input"); if(!inp
 let drag=null;
 
 const $ = id => document.getElementById(id);
-const BUILD = "2026-07-15-20";
+const BUILD = "2026-07-15-21";
 console.log("L-SPOTeR build", BUILD);
 const pad = n => String(n).padStart(2,"0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -1212,7 +1212,7 @@ async function runReport(){
   const totalCount=rows.length, totalHrs=rows.reduce((s,b)=>s+hrs(b),0);
   const byRoom={}, byUser={}, byUR={};
   for(const b of rows){
-    const rn=(roomById(b.room_id)||{}).name||"(不明)"; const uid=b.user_id, un=b.organizer_name||"(未設定)";
+    const rn=(roomById(b.room_id)||{}).name||"(不明)"; const un=b.organizer_name||"(未設定)", uid=b.user_id||("削除済み:"+un);   // 削除したアカウントの予約は予約者名ごとに集計
     (byRoom[rn]=byRoom[rn]||{c:0,h:0}); byRoom[rn].c++; byRoom[rn].h+=hrs(b);
     (byUser[uid]=byUser[uid]||{name:un,c:0,h:0}); byUser[uid].name=un; byUser[uid].c++; byUser[uid].h+=hrs(b);
     const k=uid+"|"+rn; (byUR[k]=byUR[k]||{u:un,rn,c:0,h:0}); byUR[k].u=un; byUR[k].c++; byUR[k].h+=hrs(b);
