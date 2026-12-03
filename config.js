@@ -1,8 +1,10 @@
-// Supスーパベースの接続情報。下の2つを自分のプロジェクトの値に書き換えてください。
-// 取得場所: Supabase ダッシュボード → Project Settings → API
-//   - SUPABASE_URL    : 「Project URL」(例 https://abcd1234.supabase.co)
-//   - SUPABASE_ANON_KEY: 「anon public」キー
-window.APP_CONFIG = {
-  SUPABASE_URL: "https://xtkphviiclzxszhlbwts.supabase.co",
-  SUPABASE_ANON_KEY: "sb_publishable_MM2OTnGZw55BIi1C-oTS1Q_pqNMUt8b"
-};
+// ============================================================
+// L-1グランプリ 接続設定
+// ChallengeBoardと同じSupabaseプロジェクトに相乗り
+// ※ anon（public）キーのみを設定してください。
+//    service_roleキーは絶対にここへ書かないこと。
+// ============================================================
+export const SUPABASE_URL = 'https://yklwkovbphqmiucnmcmu.supabase.co';
+
+// Dashboard > Project Settings > API > anon public の値を貼り付け
+export const SUPABASE_ANON_KEY = 'sb_publishable_V34btW_6HTEdovDYrtiDUw_FDDb93KW';
